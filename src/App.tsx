@@ -134,16 +134,6 @@ function extractErrorText(value: unknown): string {
   }
 }
 
-function getAuthToken(): string | null {
-  const envToken = import.meta.env.VITE_AUTH_TOKEN as string | undefined
-  if (envToken && envToken.trim()) return envToken.trim()
-
-  const localStorageToken = localStorage.getItem('authToken')
-  if (localStorageToken && localStorageToken.trim()) return localStorageToken.trim()
-
-  return null
-}
-
 function getChallengeToken(): string | null {
   const token = import.meta.env.VITE_CHALLENGE_TOKEN as string | undefined
   if (token && token.trim()) return token.trim()
@@ -210,7 +200,6 @@ export default function App() {
         ? `${apiUrl}/chats/new`
         : `${apiUrl}/chats/${sessionId}/send`
 
-      const token = getAuthToken()
       const challengeToken = getChallengeToken()
 
       const response = await fetch(url, {
@@ -219,7 +208,6 @@ export default function App() {
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/x-ndjson',
-          ...(token ? { Authorization: `Bearer ${token}` } : {}),
           ...(challengeToken ? { 'challenge-token': challengeToken } : {}),
         },
         body: JSON.stringify({
