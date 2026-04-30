@@ -212,6 +212,29 @@ button:disabled {
   white-space: nowrap;
 }
 
+.card-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+  width: 100%;
+}
+
+.cell-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.cell-skill-tag {
+  background: #e2e8f0;
+  color: #334155;
+  border-radius: 12px;
+  padding: 2px 10px;
+  font-size: 12px;
+}
+
 @media (max-width: 640px) {
   .composer {
     grid-template-columns: 1fr;

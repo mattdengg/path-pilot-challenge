@@ -4,6 +4,7 @@ interface JobCellProps {
   location: string
   companyLogo?: string
   fitScore?: string
+    skills?: string[]
   url?: string
 }
 
@@ -46,6 +47,7 @@ export function JobCell({
   location,
   companyLogo,
   fitScore,
+    skills,
   url,
 }: JobCellProps) {
   return (
@@ -57,6 +59,18 @@ export function JobCell({
       <Field label="Company" value={company} />
       <Field label="Location" value={location} />
       <Field label="Fit Score" value={fitScore || 'n/a'} />
+        {skills && skills.length > 0 ? (
+            <div className="cell-field">
+                <span className="cell-label">Skills</span>
+                <div className="cell-skills">
+                    {skills.map((skill) => (
+                        <span key={skill} className="cell-skill-tag">
+                {skill}
+              </span>
+                    ))}
+                </div>
+            </div>
+        ) : null}
       {url ? (
         <a className="cell-link" href={url} target="_blank" rel="noreferrer">
           Open job
